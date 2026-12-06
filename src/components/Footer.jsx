@@ -12,6 +12,7 @@ function Footer({ go }) {
           <strong>Shop</strong>
           <button onClick={() => go("catalog")}>All products</button>
           <button onClick={() => go("history")}>Order history</button>
+          <button onClick={() => go("profile")}>My profile</button>
         </div>
         <div>
           <strong>Support</strong>

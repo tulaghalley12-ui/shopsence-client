@@ -1,10 +1,10 @@
 import React from 'react';
-import { categories, inventory } from '../data';
 import Logo from './Logo';
 
 const AdminSidebar = ({
   page,
-  go
+  go,
+  onLogout
 }) => {
   const links = [
     ["Dashboard", "admin-dashboard"],
@@ -14,19 +14,28 @@ const AdminSidebar = ({
     ["Orders", "admin-orders"],
     ["Categories", "admin-categories"]
   ];
-  return <aside className="admin-sidebar">
+  return (
+    <aside className="admin-sidebar">
       <Logo onClick={() => go("admin-dashboard")} />
       <p>ADMIN CONSOLE</p>
-      {links.map(([label, target]) => <button
-    className={page === target ? "active" : ""}
-    onClick={() => go(target)}
-    key={target}
-  >
+      {links.map(([label, target]) => (
+        <button
+          className={page === target ? "active" : ""}
+          onClick={() => go(target)}
+          key={target}
+        >
           {label}
-        </button>)}
+        </button>
+      ))}
       <button onClick={() => go("home")}>Back to shop</button>
-      <button onClick={() => go("admin-login")}>Logout</button>
-    </aside>;
+      <button onClick={() => {
+        if (onLogout) onLogout();
+        go("admin-login");
+      }}>
+        Logout
+      </button>
+    </aside>
+  );
 };
 
 export default AdminSidebar;

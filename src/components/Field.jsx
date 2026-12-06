@@ -6,7 +6,9 @@ function Field({
   onChange,
   placeholder,
   type = "text",
-  error
+  error,
+  disabled = false,
+  readOnly = false
 }) {
   const stateProps = onChange ? {
     value: value ?? "",
@@ -14,7 +16,13 @@ function Field({
   } : { defaultValue: value };
   return <label className="field">
       <span>{label}</span>
-      <input type={type} {...stateProps} placeholder={placeholder} />
+      <input
+        type={type}
+        {...stateProps}
+        placeholder={placeholder}
+        disabled={disabled}
+        readOnly={readOnly}
+      />
       {error && <small>{error}</small>}
     </label>;
 }
