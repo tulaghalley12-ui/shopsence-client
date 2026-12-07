@@ -1,7 +1,5 @@
 // const API_BASE = (process.env.REACT_APP_API_URL).replace(/\/+$/, '');
-const API_BASE = (
-  process.env.REACT_APP_API_URL || 'https://shopsence-server-1.onrender.com/api'
-).replace(/\/+$/, '');
+const API_BASE = (process.env.REACT_APP_API_URL || 'https://shopsence-server-3.onrender.com/api').replace(/\/+$/, '');
 
 export const TOKEN_KEY = 'shopsense_token';
 export const USER_KEY = 'shopsense_user';
